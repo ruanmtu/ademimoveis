@@ -1,6 +1,6 @@
 # Publica o site na Hostinger por FTP sempre que houver mudança na branch main.
 # Segredos usados (Settings → Secrets and variables → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-# O usuário de FTP já entra na public_html, por isso server-dir é "./".
+# O usuário de FTP entra na pasta principal da conta; o site ademimoveis.com.br fica em domains/ademimoveis.com.br/public_html/.
 # Envia só os arquivos que mudaram. NUNCA mexe em: config/config.php, fotos enviadas (uploads/*/) e instalar.php.
 # A conexão FTP é criptografada (FTPS), então a senha não trafega aberta pela internet.
 name: Publicar na Hostinger
@@ -32,7 +32,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           protocol: ftps
-          server-dir: ./
+          server-dir: domains/ademimoveis.com.br/public_html/
           exclude: |
             **/.git*
             **/.git*/**
